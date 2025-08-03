@@ -48,6 +48,7 @@ public class InMemoryTaskRepository implements TaskRepository {
        newTask.setPriority(priority);
        newTask.setDescription("This is a seed task.");
        newTask.setTaskDeadlineTime(System.currentTimeMillis() + 86400000); // 1 day from now
+       newTask.setCreatedAt(System.currentTimeMillis() - 86400000); // Created 1 day ago
        taskStore.put(newId, newTask);
    }
 
@@ -86,6 +87,13 @@ public class InMemoryTaskRepository implements TaskRepository {
    public List<TaskManagement> findByAssigneeIdIn(List<Long> assigneeIds) {
        return taskStore.values().stream()
                .filter(task -> assigneeIds.contains(task.getAssigneeId()))
+               .collect(Collectors.toList());
+   }
+
+   @Override
+   public List<TaskManagement> findByPriority(Priority priority) {
+       return taskStore.values().stream()
+               .filter(task -> task.getPriority().equals(priority))
                .collect(Collectors.toList());
    }
 } 

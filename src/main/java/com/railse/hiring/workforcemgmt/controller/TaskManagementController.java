@@ -3,6 +3,7 @@ package com.railse.hiring.workforcemgmt.controller;
 
 import com.railse.hiring.workforcemgmt.common.model.response.Response;
 import com.railse.hiring.workforcemgmt.dto.*;
+import com.railse.hiring.workforcemgmt.model.enums.Priority;
 import com.railse.hiring.workforcemgmt.service.TaskManagementService;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,5 +51,27 @@ public class TaskManagementController {
    @PostMapping("/fetch-by-date/v2")
    public Response<List<TaskManagementDto>> fetchByDate(@RequestBody TaskFetchByDateRequest request) {
        return new Response<>(taskManagementService.fetchTasksByDate(request));
+   }
+
+   // Feature 2: Priority Management Endpoints
+   @PutMapping("/{id}/priority")
+   public Response<TaskManagementDto> updateTaskPriority(@PathVariable Long id, @RequestBody PriorityUpdateRequest request) {
+       return new Response<>(taskManagementService.updateTaskPriority(id, request.getPriority()));
+   }
+
+   @GetMapping("/priority/{priority}")
+   public Response<List<TaskManagementDto>> getTasksByPriority(@PathVariable Priority priority) {
+       return new Response<>(taskManagementService.findTasksByPriority(priority));
+   }
+
+   // Feature 3: Task Comments & Activity History
+   @GetMapping("/{id}/detail")
+   public Response<TaskDetailResponse> getTaskDetail(@PathVariable Long id) {
+       return new Response<>(taskManagementService.getTaskDetail(id));
+   }
+
+   @PostMapping("/comment")
+   public Response<TaskCommentDto> addComment(@RequestBody TaskCommentRequest request) {
+       return new Response<>(taskManagementService.addComment(request));
    }
 } 
